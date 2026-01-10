@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import { LayoutDashboard, ArrowRightLeft, Banknote, Users, LogOut, Landmark, UserCircle, Book } from "lucide-react"
 import { useAuth } from "../hooks/use-auth"
 import { cn } from "@/lib/utils"
+import { assets } from "@/assets/assets"
 
 export function Sidebar() {
   const location = useLocation()
@@ -47,9 +48,9 @@ export function Sidebar() {
 
   return (
     <div className="flex h-full w-64 flex-col bg-card border-r shadow-sm">
-      <div className="flex h-16 items-center px-6 border-b">
-        <Landmark className="h-6 w-6 text-primary mr-2" />
-        <span className="text-lg font-bold text-primary">Apex Bank</span>
+      <div className="flex gap-4 h-16 items-center px-6 border-b">
+        <img src={assets.icici_png} className="w-7 h-7" alt="" />
+        <span className="text-lg font-bold text-primary"><i className="text-orange-500">ICICI </i> Bank</span>
       </div>
       <div className="flex-1 overflow-y-auto py-4">
         <nav className="space-y-1 px-3">
