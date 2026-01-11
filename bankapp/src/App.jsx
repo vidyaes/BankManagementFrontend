@@ -7,6 +7,7 @@ import Accounts from './pages/Accounts'
 import { ProtectedRoute } from './components/ui/protected-route'
 import OpenAccountPage from './pages/OpenAccount'
 import Login from './pages/Login'
+import AdminDashboard from './pages/AdminDashboard'
 
 
 const App = () => {
@@ -26,6 +27,7 @@ const App = () => {
         <Route path="accounts" element={<Accounts />} />
         <Route path="loans" element={<LoansPage />} />
         <Route path="transactions" element={<TransactionsPage />} />
+        <Route path='admin' element={<AdminDashboard/>}/>
       </Route>
       <Route path='/accounts/open' element={<OpenAccountPage/>}/>
     </Routes>

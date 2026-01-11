@@ -34,7 +34,7 @@ export function Sidebar() {
     {
       label: "User Management",
       icon: Users,
-      href: "/dashboard/admin/users",
+      href: "/dashboard/admin",
       roles: ["ADMIN", "SUPER_ADMIN"],
     },
   ]
