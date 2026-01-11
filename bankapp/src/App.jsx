@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import { Router,Route, Routes, Navigate } from 'react-router-dom'
-import Login from './pages/login'
 import LoansPage from './pages/Loans'
 import TransactionsPage from './pages/Transactions'
 import { DashboardLayout } from './pages/DashboardLayout'
 import Accounts from './pages/Accounts'
 import { ProtectedRoute } from './components/ui/protected-route'
 import OpenAccountPage from './pages/OpenAccount'
+import Login from './pages/Login'
 
 
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<Login/>} />
 
       <Route
         path="/dashboard"
