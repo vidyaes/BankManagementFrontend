@@ -150,13 +150,13 @@ export default function Login() {
           <div className="text-center mb-8 space-y-3">
             <div className="flex justify-center mb-6">
               <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity" />
-                <div className="relative bg-white rounded-2xl p-4">
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition-opacity" />
+                <div className="relative bg-white rounded-2xl p-3">
                   <img src={assets.icici_png || "/placeholder.svg"} className="w-12 h-12" alt="Bank Logo" />
                 </div>
               </div>
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               <i className="text-orange-500">ICICI </i>Bank
             </h1>
             <p className="text-gray-400 text-sm">Your trusted digital banking platform</p>
@@ -214,7 +214,7 @@ export default function Login() {
 
                     <Button
                       type="submit"
-                      className="w-full cursor-pointer bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold h-10 mt-6 transition-all hover:shadow-lg hover:shadow-orange-500/50"
+                      className="w-full bg-gradient-to-r cursor-pointer from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold h-10 mt-6 transition-all hover:shadow-lg hover:shadow-green-500/50"
                       disabled={loading}
                     >
                       {loading ? (
