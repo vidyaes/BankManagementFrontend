@@ -55,7 +55,7 @@ export default function Login() {
         userId: data.userId,
       })
 
-      alert("Login successful!");
+      // alert("Login successful!");
       navigate("/dashboard");
 
     } catch (err) {
