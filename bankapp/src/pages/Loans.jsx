@@ -179,7 +179,7 @@ export default function LoansPage() {
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={actionLoading}>
+                <Button type="submit" className="w-full cursor-pointer" disabled={actionLoading}>
                   {actionLoading ? "Submitting..." : "Submit Application"}
                 </Button>
               </form>

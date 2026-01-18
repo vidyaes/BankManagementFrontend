@@ -175,7 +175,7 @@ export default function TransactionsPage() {
                       required
                     />
                   </div>
-                  <Button type="submit" className="w-full" disabled={actionLoading}>
+                  <Button type="submit" className="w-full cursor-pointer" disabled={actionLoading}>
                     {actionLoading ? "Processing..." : "Confirm Transfer"}
                   </Button>
                 </form>
