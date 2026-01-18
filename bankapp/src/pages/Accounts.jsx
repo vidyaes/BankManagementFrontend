@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import { Button } from "../components/ui/button"
 import { Link } from "react-router-dom"
 import { useAuth } from "@/components/hooks/use-auth"
+import { Landmark } from "lucide-react"
 
 export default function Accounts() {
   const { user } = useAuth()
@@ -144,8 +145,8 @@ export default function Accounts() {
               key={account.accountNumber}
               className="relative overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="absolute top-0 right-0 p-4 opacity-5">
-                <div className="w-24 h-24 border-2 border-gray-400 rounded-lg"></div>
+              <div className="absolute top-0 right-0 p-4 ">
+                <div className="w-12 h-12 border-2 border-gray-400 rounded-lg flex justify-center items-center"><Landmark className="w-8 h-8 opacity-25"/></div>
               </div>
               <CardHeader className="pb-3">
                 <CardDescription className="font-medium uppercase tracking-wider text-gray-600">
