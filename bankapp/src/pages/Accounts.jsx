@@ -92,6 +92,21 @@ export default function Accounts() {
   }, [accounts])
 
 
+  function calculateEmi(principal, annualRate, tenureMonths) {
+  if (annualRate === 0) {
+    return principal / tenureMonths;
+  }
+
+  const monthlyRate = annualRate / (12 * 100);
+
+  const emi =
+    (principal * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+    (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+
+  return Number(emi.toFixed(2));
+}
+
+
 
   if (loading) {
     return (
@@ -271,19 +286,19 @@ export default function Accounts() {
                     <div className="flex justify-between items-start">
                       <div>
                         <p className="font-semibold text-gray-900">{loan.loanType || "Loan"}</p>
-                        <p className="text-xs text-gray-500 mt-1">Status: {loan.loanStatus || "N/A"}</p>
+                        <p className="text-xs text-gray-500 mt-1">Status: {loan.status || "N/A"}</p>
                       </div>
                       <span
-                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${loan.loanStatus === "APPROVED"
+                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${loan.status === "APPROVED"
                           ? "bg-green-100 text-green-800"
-                          : loan.loanStatus === "PENDING"
+                          : loan.status === "PENDING"
                             ? "bg-yellow-100 text-yellow-800"
-                            : loan.loanStatus === "REJECTED"
+                            : loan.status === "REJECTED"
                               ? "bg-red-100 text-red-800"
                               : "bg-gray-100 text-gray-800"
                           }`}
                       >
-                        {loan.loanStatus || "N/A"}
+                        {loan.status || "N/A"}
                       </span>
                     </div>
 
@@ -306,13 +321,10 @@ export default function Accounts() {
                       </div>
                       <div>
                         <p className="text-gray-600">Monthly EMI</p>
-                        <p className="font-semibold text-gray-900">
+                        {loan.status=="APPROVED"?<p className="font-semibold text-gray-900">
                           ₹
-                          {Number.parseFloat(loan.monthlyEmi || 0).toLocaleString("en-IN", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </p>
+                          {calculateEmi(loan.principalAmount, loan.interestRate, loan.tenureMonths)}
+                        </p>:<p className="font-semibold text-gray-900">LOAN STILL NOT APPROVED</p>}
                       </div>
                     </div>
 
