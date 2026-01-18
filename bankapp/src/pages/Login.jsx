@@ -20,7 +20,8 @@ export default function Login() {
   const login = useAuth((state) => state.login)
 
 
-  const BASE_URL = "http://localhost:9091";
+  const BASE_URL = import.meta.env.VITE_API_URL
+
 
   async function handleLogin(e) {
     e.preventDefault();
